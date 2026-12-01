@@ -71,6 +71,10 @@ class Test_Spa:
         # Assert
         assert result == 0, "Building failed"
 
+        features = json.loads((spl_build.build_dir / "kconfig/autoconf.json").read_text())["features"]
+        assert features.get("AUTO_OFF") is not True, "Variant Spa: AUTO_OFF must not be selected"
+        assert "AUTO_OFF_TIMEOUT" not in features, "Variant Spa: AUTO_OFF_TIMEOUT must not be defined"
+
         for artifact in artifacts:
             assert artifact.exists(), f"Variant artifact {artifact} does not exist"
 

@@ -1,0 +1,18 @@
+menu "Auto Off"
+    config AUTO_OFF
+        bool "Auto Off"
+        default n
+        help
+            This option switches the light off by itself after a period without
+            user activity.
+
+    config AUTO_OFF_TIMEOUT
+        int "Auto Off timeout (in seconds)"
+        depends on AUTO_OFF
+        default 10
+        range 5 7200
+        help
+            This option sets the period without user activity after which the
+            light is switched off (REQ_39). The value is in seconds and can be
+            set between 5 and 7200 seconds.
+endmenu

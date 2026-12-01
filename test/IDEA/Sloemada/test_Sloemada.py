@@ -65,6 +65,10 @@ class Test_IDEA__Sloemada:
         # Assert
         assert result == 0, "Building failed"
 
+        features = json.loads((spl_build.build_dir / "kconfig/autoconf.json").read_text())["features"]
+        assert features["AUTO_OFF"] is True, "Variant IDEA/Sloemada: AUTO_OFF must be selected"
+        assert features["AUTO_OFF_TIMEOUT"] == 10, "Variant IDEA/Sloemada: AUTO_OFF_TIMEOUT must be 10"
+
         for artifact in artifacts:
             assert artifact.exists(), f"Variant artifact {artifact} does not exist"
 
