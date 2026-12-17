@@ -43,6 +43,8 @@ Dokumenten.
 - [ ] In SPLed schlägt `test_reports` einer Variante fehl, wenn eine Sphinx-Warnung dazukommt.
   Befunde der Traceability-Regeln mit `severity: warning` zählen nicht.
 - [ ] Die 7 bekannten Warnungen sind in SPLed behoben.
+- [ ] `doc/cross-platform-alignment-proposal.md` und `doc/customer_requirements/index.md` sind in
+  SPLed gelöscht; nichts verweist mehr auf sie.
 - [ ] In SPLed schlägt ein Test je Variante fehl, wenn der Bericht einen Traceability-Befund mit
   Severity `violation` enthält. Befunde mit `warning` machen ihn nicht rot.
 - [ ] Die Architekturseite von SPLed zeigt ein Mermaid-Diagramm statt des SVG. Es enthält je
@@ -60,6 +62,9 @@ Dokumenten.
   Der Build selbst bleibt grün. `AGENTS.md` von SPLed sagt heute „Findings never fail the
   build.“; der Satz wird um den Test ergänzt. Der Pull Request weist die Maintainer von SPLed
   auf diese Änderung hin.
+- 2026-12-17 (Entscheidung des Autors): SPLed löscht `doc/cross-platform-alignment-proposal.md` und
+  `doc/customer_requirements/index.md`, wie die Demo. Der Verweis auf das Proposal in
+  `doc/devcontainer-and-bootstrap-design.md` fällt weg.
 
 Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
@@ -96,7 +101,5 @@ Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
 ## Open questions
 
-- Die Demo hat `doc/cross-platform-alignment-proposal.md` und `doc/customer_requirements/index.md`
-  gelöscht. Soll SPLed sie auch löschen oder nur aus dem Bericht ausschließen?
 - Wie entsteht das Diagramm ohne Jinja: ein `{if}`-Block je Variante oder ein vom Build erzeugtes
   Diagramm?
