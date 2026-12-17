@@ -56,6 +56,11 @@ Dokumenten.
 
 ## Scope decisions
 
+- 2026-12-17 (Entscheidung des Autors): Ein Traceability-Verstoß macht in SPLed einen Test rot.
+  Der Build selbst bleibt grün. `AGENTS.md` von SPLed sagt heute „Findings never fail the
+  build.“; der Satz wird um den Test ergänzt. Der Pull Request weist die Maintainer von SPLed
+  auf diese Änderung hin.
+
 Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
 - **Nicht übertragen**, weil es nur die Demo betrifft: `docs/backlog/`, `.github/CODEOWNERS`,
@@ -91,8 +96,6 @@ Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
 ## Open questions
 
-- `AGENTS.md` von SPLed sagt: „Findings never fail the build.“ Soll ein Verstoß dort einen Test
-  rot machen? Der Build selbst bliebe grün. Das ist mit den Maintainern von SPLed zu klären.
 - Die Demo hat `doc/cross-platform-alignment-proposal.md` und `doc/customer_requirements/index.md`
   gelöscht. Soll SPLed sie auch löschen oder nur aus dem Bericht ausschließen?
 - Wie entsteht das Diagramm ohne Jinja: ein `{if}`-Block je Variante oder ein vom Build erzeugtes
