@@ -1,6 +1,6 @@
 # [DEMO-007] Das Gate wird rot, wenn ein Selbsttest fehlschlägt
 
-**Status**: Open
+**Status**: In Progress
 **Priority**: High
 **Component**: `build.sh`, `build.ps1`, `.github/workflows/ci.yml`
 
