@@ -65,14 +65,16 @@ Dokumenten.
 - 2026-12-17 (Entscheidung des Autors): SPLed löscht `doc/cross-platform-alignment-proposal.md` und
   `doc/customer_requirements/index.md`, wie die Demo. Der Verweis auf das Proposal in
   `doc/devcontainer-and-bootstrap-design.md` fällt weg.
+- 2026-12-18 (Entscheidung des Autors): Die Traceability-Regeln von SPLed bleiben in
+  `needs_schema_definitions` in `conf.py`. `needs_schema.json` der Demo wird nicht übertragen,
+  und die Regeln ziehen auch nicht nach `ubproject.toml` um. Ein zweites Schema hielte dieselben
+  Regeln doppelt. Ein Umzug nach `ubproject.toml` lohnt sich erst, wenn geprüft ist, dass ubCode
+  die Regeln im Editor auswertet.
 
 Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
 - **Nicht übertragen**, weil es nur die Demo betrifft: `docs/backlog/`, `.github/CODEOWNERS`,
   der Hinweis in `README.md`, die auf Linux gekürzte CI und das entfernte `auto_off`.
-- **`needs_schema.json` nicht übertragen**: SPLed hält die drei Regeln schon in
-  `needs_schema_definitions` in `conf.py`, dazu zwei Warnregeln für Specs. Ein zweites Schema
-  hielte dieselben Regeln doppelt.
 - **`scripts/gate` nicht übertragen**: Das Skript endet auch bei roten Tests mit 0, solange
   `build.sh` ihr Ergebnis verschluckt. Das ist DEMO-007 und betrifft auch SPLed.
 - **Abhängigkeiten nicht übertragen**: SPLed ist bei spl-core weiter als die Demo.
