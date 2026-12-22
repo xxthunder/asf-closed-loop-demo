@@ -1,6 +1,6 @@
-# [DEMO-007] Das Gate wird rot, wenn ein Selbsttest fehlschlägt
+# [DEMO-007] ✅ DONE - Das Gate wird rot, wenn ein Selbsttest fehlschlägt
 
-**Status**: In Progress
+**Status**: Done (2026-12-22)
 **Priority**: High
 **Component**: `build.sh`, `build.ps1`, `.github/workflows/ci.yml`
 
@@ -45,10 +45,10 @@ Urteil deshalb aus `test/output/test-report.xml`.
   noch in der CI; der Autor prüft es vor dem Merge einmal unter Windows mit einem roten Test.
 
 **Acceptance Criteria**:
-- [ ] `./build.sh --selftests` endet mit einem Code ungleich 0, wenn ein Test fehlschlägt oder
+- [x] `./build.sh --selftests` endet mit einem Code ungleich 0, wenn ein Test fehlschlägt oder
   einen Fehler hat, und mit 0, wenn alle bestehen.
-- [ ] `build.ps1 -selftests` verhält sich gleich.
-- [ ] Die CI lädt die Testergebnisse auch dann hoch, wenn die Tests fehlschlagen.
-- [ ] Ein absichtlich roter Test macht das Gate rot.
+- [x] `build.ps1 -selftests` verhält sich gleich.
+- [x] Die CI lädt die Testergebnisse auch dann hoch, wenn die Tests fehlschlagen.
+- [x] Ein absichtlich roter Test macht das Gate rot.
 
 **Related**: DEMO-004
