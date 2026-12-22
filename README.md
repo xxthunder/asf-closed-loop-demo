@@ -100,6 +100,9 @@ For the full testing strategy, marker definitions, and the gate assignment matri
 ./build.sh --selftests --filter Disco --marker gate_develop_push
 ```
 
+`--selftests` / `-selftests` ends with pytest's exit code. The code is not 0 when a test fails
+or no test is selected.
+
 ## Developer Guide
 
 For more information about the architecture, workflows, and conventions, see [AGENTS.md](AGENTS.md). This guide covers:
