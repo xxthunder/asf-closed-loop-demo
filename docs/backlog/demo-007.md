@@ -28,6 +28,22 @@ Selbsttest schlug fehl, und `./build.sh --selftests` endete trotzdem mit „Scri
 successfully.“ und Exit 0. Der Lauf von DEMO-002 am selben Tag (Pull Request 12) las das
 Urteil deshalb aus `test/output/test-report.xml`.
 
+**Scope Decisions**:
+- **Die Skripte melden, die Pipeline entscheidet** (Entscheidung des Autors, 2026-12-22):
+  `build.sh --selftests` und `build.ps1 -selftests` geben den Exit-Code von pytest unverändert
+  zurück. Ob eine Pipeline nach fehlgeschlagenen Tests weiterläuft und das Urteil aus den
+  junit-Dateien liest, legt die Pipeline fest, nicht das Skript. `build.ps1` verwirft den
+  Exit-Code heute ebenfalls (`-StopAtError $false`).
+- **Keine Tests ausgewählt ist rot** (Entscheidung des Autors, 2026-12-22): Wählen Marker oder
+  Filter keinen Test aus, endet pytest mit 5, und das Skript auch. Die CI verlangt mit
+  `require_tests` schon heute Tests im Bericht.
+- **`ci.yml` bleibt unverändert** (Entscheidung des Autors, 2026-12-22): Der Schritt „Deploy Test
+  Results“ läuft mit `if: always()` auch nach einem roten Testschritt. „Deploy Artifacts“ wird
+  bei einem roten Lauf schon heute übersprungen.
+- **Nachweis** (Entscheidung des Autors, 2026-12-22): Ein bleibender Selbsttest prüft den
+  Exit-Code von `build.sh` für einen roten und einen grünen Lauf. `build.ps1` läuft weder im Gate
+  noch in der CI; der Autor prüft es vor dem Merge einmal unter Windows mit einem roten Test.
+
 **Acceptance Criteria**:
 - [ ] `./build.sh --selftests` endet mit einem Code ungleich 0, wenn ein Test fehlschlägt oder
   einen Fehler hat, und mit 0, wenn alle bestehen.
