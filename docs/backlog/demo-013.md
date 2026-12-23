@@ -1,7 +1,7 @@
 ---
 status: Open
 priority: Medium
-component: "in avengineers/SPLed: `build.sh`, `build.ps1`, `test/`, `conf.py`, `CMakeLists.txt`, `doc/`, `AGENTS.md`"
+component: "in avengineers/SPLed: `build.sh`, `build.ps1`, `test/`, `conf.py`, `ubproject.toml`, `pyproject.toml`, `CMakeLists.txt`, `doc/`, `AGENTS.md`"
 related: [DEMO-004a, DEMO-004b, DEMO-004c, DEMO-006, DEMO-007]
 ---
 
@@ -58,6 +58,7 @@ Dokumenten.
   Severity `violation` enthält. Befunde mit `warning` machen ihn nicht rot.
 - [ ] Die Architekturseite von SPLed zeigt ein Mermaid-Diagramm statt des SVG. Es enthält je
   Variante ihre Produktkomponenten, auch AutoOff, und die Aufrufe aus dem Code.
+- [ ] Die Vorschau von ubCode in VS Code zeigt dasselbe Diagramm für die konfigurierte Variante.
 - [ ] `spled.drawio` und die daraus exportierten SVGs sind in SPLed entfernt.
 - [ ] `.gitignore` von SPLed enthält `/.worktrees/`.
 - [ ] `AGENTS.md` von SPLed beschreibt die neuen Prüfungen und widerspricht ihnen nirgends.
@@ -82,6 +83,11 @@ Dokumenten.
 - 2026-12-22 (Entscheidung des Autors): Der Exit-Code der Selbsttests aus DEMO-007 kommt auch nach
   SPLed, als erster und eigener Pull Request. Ohne ihn endet ein lokaler Lauf trotz einer roten
   Berichtsprüfung mit 0.
+- 2026-12-23 (Entscheidung des Autors): Das Diagramm entsteht aus einer Jinja-Vorlage über die
+  Direktive `ub-template`. Sphinx liest sie mit der Erweiterung `sphinx-ub-directives`, ubCode
+  ohne Erweiterung. Der alte Jinja-Hook in `conf.py` kommt nicht zurück: ubCode führt ihn nicht
+  aus. Ein `{if}`-Block je Variante hielte das Diagramm fünfmal. Der Preis ist eine neue
+  Abhängigkeit mit Status Alpha; der Pull Request weist die Maintainer von SPLed darauf hin.
 
 Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
 
@@ -118,16 +124,101 @@ Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
   es dafür vier Regeln, neu ist `integration-test-verifies-requirement`. `test/report_checks.py`
   macht `test_reports` schon rot, wenn ein Integrationstest einen Befund hat; der neue Test prüft
   alle Needs.
-- **Diagramm**: Die Vorlage der Demo besteht aus Jinja, und `test_documents_without_jinja.py`
-  verbietet Jinja in SPLed. `{if}`-Blöcke schalten nur ganze Blöcke, nicht Teile eines Diagramms.
-  Die Prüfung in `test/architecture_diagram.py` liest das fertige HTML; sie braucht die Aufrufe
-  von `auto_off` und der geänderten Komponenten.
+- **Diagramm**: Die Vorlage der Demo braucht den Jinja-Hook und lässt sich nicht übernehmen. Die
+  neue steht unten. Ein Versuch am 2026-12-23 auf dbce221 (`sphinx-ub-directives` 0.3.0, `ubc`
+  0.40.0) ergab in allen fünf Varianten denselben Diagrammtext in Sphinx und `ubc`; Komponenten
+  und Aufrufe stimmten mit dem C-Code überein. `ubc` lief dabei auf einem kleinen Projekt nur mit
+  dieser Seite. Die Vorschau in VS Code und die vollständigen Selbsttests sind nicht geprüft.
+  - Der Schalter `ub_template_enabled` steht an zwei Stellen: in `conf.py` für Sphinx, weil
+    `needs_from_toml` dort auf die Datei von spl-core zeigt, und unter `[parse]` in
+    `ubproject.toml` für ubCode.
+  - `test_committed_ubproject_extends_the_selection` erlaubt in `ubproject.toml` nur `$schema` und
+    `extend`. Der Test muss `parse.ub_template_enabled` zulassen, sonst nichts.
+  - `test_documents_without_jinja.py` bleibt unverändert grün: Die Vorlage ist eine `.j2`-Datei.
+  - `AGENTS.md` von SPLed verlangt für solche Diagramme zwei `{if}`-Blöcke; der Absatz wird
+    angepasst.
+  - Die Variantendaten enthalten keine Komponentenliste. Die Vorlage leitet sie aus den Features
+    und dem Variantennamen ab. Die Aufrufe stehen von Hand darin, deshalb kommt die Prüfung aus
+    `test/architecture_diagram.py` mit. Sie liest das fertige HTML und braucht die Aufrufe von
+    `auto_off` und der geänderten Komponenten.
+  - Im dunklen Thema von Sphinx sind die Linien des Diagramms schwer zu sehen.
 - **Überschneidung**: [PR 122](https://github.com/avengineers/SPLed/pull/122) (Entwurf) baut
   `build.sh`, `build.ps1` und die CI um.
   [PR 144](https://github.com/avengineers/SPLed/pull/144) ändert `conf.py`, `AGENTS.md`,
   `test/Sleep/test_Sleep.py`, `doc/results/index.md` und die CI.
 
+### Vorlage aus dem Versuch
+
+In `doc/software_architecture/index.md`, nach dem `{arch}`-Block:
+
+````markdown
+```{ub-template}
+:file: component_diagram.md.j2
+```
+````
+
+`doc/software_architecture/component_diagram.md.j2`:
+
+````jinja
+{%- set f = var.features -%}
+{%- set product = var.build_config.variant != "Base/Dev" -%}
+{%- set blinking = f.BLINKING is defined and f.BLINKING -%}
+{%- set auto_off = f.AUTO_OFF is defined and f.AUTO_OFF -%}
+{%- set brightness = f.BRIGHTNESS_ADJUSTMENT_ENABLED is defined and f.BRIGHTNESS_ADJUSTMENT_ENABLED -%}
+{%- set automatic = f.BRIGHTNESS_ADJUSTMENT_AUTOMATIC is defined and f.BRIGHTNESS_ADJUSTMENT_AUTOMATIC -%}
+{%- set period = f.BRIGHTNESS_ADJUSTMENT_PERIOD is defined and f.BRIGHTNESS_ADJUSTMENT_PERIOD -%}
+{%- set parts = [] -%}
+{%- if product -%}
+{%- set parts = parts + [
+  ["power_button", "PowerButton", "powerButton", ["IsKeyPressed", "SetPowerKeyPressedEvent"]],
+  ["power_signal_processing", "PowerSignalProcessing", "powerSignalProcessing",
+   ["GetPowerKeyPressedEvent", "GetPowerState", "SetPowerState"] + (["GetAutoOffState"] if auto_off else [])],
+  ["main_control_knob", "MainControlKnob", "mainControlKnob", ["GetMainKnobValue", "IsKeyPressed", "SetMainKnobValue"]],
+] -%}
+{%- if auto_off -%}
+{%- set parts = parts + [["auto_off", "AutoOff", "autoOff", ["IsKeyPressed", "SetAutoOffState"]]] -%}
+{%- endif -%}
+{%- if brightness -%}
+{%- set parts = parts + [["brightness_controller", "BrightnessController", "brightnessController",
+   ["SetBrightnessValue"] + (["SetBrightnessAdjustmentCounter"] if automatic else ["GetMainKnobValue"])]] -%}
+{%- endif -%}
+{%- set parts = parts + [
+  ["light_controller", "LightController", "lightController",
+   ["GetPowerState", "SetLightValue"] + (["GetMainKnobValue"] if blinking else [])
+   + (["GetBrightnessValue"] if brightness else []) + (["GetBrightnessAdjustmentCounter"] if period else [])],
+  ["console_interface", "ConsoleInterface", "consoleInterface", ["GetLightValue"]],
+] -%}
+{%- endif -%}
+```{mermaid}
+classDiagram
+    direction TB
+{%- if product %}
+    class main["Main"]
+    class os["OS"] {
+        +Run()
+    }
+    class spled["SPLED"] {
+        +spled()
+    }
+    main ..> os : Run
+    os ..> spled : spled
+{%- endif %}
+{%- for id, title, run, calls in parts %}
+    class {{ id }}["{{ title }}"] {
+        +{{ run }}()
+    }
+    spled ..> {{ id }} : {{ run }}
+    {{ id }} ..> rte : {{ calls | sort | join(", ") }}
+{%- endfor %}
+    class rte["RTE"]
+    class keyboard_interface["KeyboardInterface"] {
+        +IsKeyPressed()
+    }
+    rte ..> keyboard_interface : IsKeyPressed
+```
+````
+
 ## Open questions
 
-- Wie entsteht das Diagramm ohne Jinja: ein `{if}`-Block je Variante oder ein vom Build erzeugtes
-  Diagramm?
+- Nehmen die Maintainer von SPLed `sphinx-ub-directives` mit Status Alpha an? Wenn nicht, bleibt
+  ein `{if}`-Block je Variante.
