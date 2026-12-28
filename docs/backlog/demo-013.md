@@ -1,5 +1,5 @@
 ---
-status: Open
+status: In Progress
 priority: Medium
 component: "in avengineers/SPLed: `build.sh`, `build.ps1`, `test/`, `conf.py`, `ubproject.toml`, `pyproject.toml`, `CMakeLists.txt`, `doc/`, `AGENTS.md`"
 related: [DEMO-004a, DEMO-004b, DEMO-004c, DEMO-006, DEMO-007]
