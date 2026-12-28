@@ -88,15 +88,12 @@ Dokumenten.
   ohne Erweiterung. Der alte Jinja-Hook in `conf.py` kommt nicht zurück: ubCode führt ihn nicht
   aus. Ein `{if}`-Block je Variante hielte das Diagramm fünfmal. Der Preis ist eine neue
   Abhängigkeit mit Status Alpha; der Pull Request weist die Maintainer von SPLed darauf hin.
-
-Vorschläge aus dem Vergleich, vom Autor noch nicht bestätigt:
-
-- **Nicht übertragen**, weil es nur die Demo betrifft: `docs/backlog/`, `.github/CODEOWNERS`,
-  der Hinweis in `README.md`, die auf Linux gekürzte CI und das entfernte `auto_off`.
-- **`scripts/gate` nicht übertragen**: Das Skript ruft nur `build.sh --install` und
-  `build.sh --selftests` auf. Die beiden Gate-Tests in `test/test_selftest_exit_code.py` bleiben
-  damit nur in der Demo.
-- **Abhängigkeiten nicht übertragen**: SPLed ist bei spl-core weiter als die Demo.
+- 2026-12-28 (Entscheidung des Autors): Diese Unterschiede zur Demo kommen nicht nach SPLed:
+  - was nur die Demo betrifft: `docs/backlog/`, `.github/CODEOWNERS`, der Hinweis in `README.md`,
+    die auf Linux gekürzte CI und das entfernte `auto_off`;
+  - `scripts/gate`: Das Skript ruft nur `build.sh --install` und `build.sh --selftests` auf. Die
+    beiden Gate-Tests in `test/test_selftest_exit_code.py` bleiben damit nur in der Demo;
+  - die Versionen der Abhängigkeiten: SPLed ist bei spl-core weiter als die Demo.
 
 ## Technical notes
 
