@@ -9,6 +9,7 @@ from architecture_diagram import assert_architecture_diagram
 from coverage_baseline import assert_coverage_not_dropped
 from sphinx_warnings import assert_no_sphinx_warnings
 from traceability import schema_violations
+from variant_components import assert_builds_exactly
 
 
 class Test_Spa:
@@ -127,6 +128,7 @@ class Test_Spa:
         assert_architecture_diagram(spl_build.build_dir)
         assert_no_sphinx_warnings(spl_build.build_dir)
         assert_coverage_not_dropped(self.variant, spl_build.build_dir)
+        assert_builds_exactly(spl_build.build_dir, self.components)
 
     @pytest.mark.reports
     @pytest.mark.gate_develop_pr
