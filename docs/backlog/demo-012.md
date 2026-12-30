@@ -1,6 +1,6 @@
 # [DEMO-012] Jede Variante prüft, dass sie genau ihre Komponenten baut
 
-**Status**: Open
+**Status**: In Progress
 **Priority**: Medium
 **Component**: `test/<Variante>/test_<Variante>.py`
 
