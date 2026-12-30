@@ -1,6 +1,6 @@
-# [DEMO-012] Jede Variante prüft, dass sie genau ihre Komponenten baut
+# [DEMO-012] ✅ DONE - Jede Variante prüft, dass sie genau ihre Komponenten baut
 
-**Status**: In Progress
+**Status**: Done (2026-12-30)
 **Priority**: Medium
 **Component**: `test/<Variante>/test_<Variante>.py`
 
@@ -26,12 +26,12 @@ Der Build schreibt je Variante `reports/config.json`. Darin markiert `components
 Abwesenheit, für alle Features auf einmal.
 
 **Acceptance Criteria**:
-- [ ] Der Report-Test jeder Produktvariante schlägt fehl, wenn die Menge der Komponenten mit
+- [x] Der Report-Test jeder Produktvariante schlägt fehl, wenn die Menge der Komponenten mit
   `has_reports: True` in `reports/config.json` von ihrer `components`-Liste abweicht, und nennt
   die fehlenden und die zusätzlichen Komponenten.
-- [ ] Die Prüfung steht einmal in einem gemeinsamen Hilfsmodul unter `test/`, wie
+- [x] Die Prüfung steht einmal in einem gemeinsamen Hilfsmodul unter `test/`, wie
   `test/architecture_diagram.py`, und jede Varianten-Testklasse ruft sie auf.
-- [ ] Ein Test zeigt, dass die Prüfung rot wird, wenn eine Variante eine Komponente baut, die
+- [x] Ein Test zeigt, dass die Prüfung rot wird, wenn eine Variante eine Komponente baut, die
   ihre Liste nicht nennt.
 
 **Open Questions**:

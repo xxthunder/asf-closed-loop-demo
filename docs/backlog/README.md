@@ -17,10 +17,10 @@
 
 ### In Progress
 - [DEMO-013 — Die Berichtsprüfungen und das Architekturdiagramm der Demo kommen nach SPLed](demo-013.md)
-- [DEMO-012 — Jede Variante prüft, dass sie genau ihre Komponenten baut](demo-012.md)
 - [DEMO-001 — Backlog refinement](demo-001.md)
 
 ### Done
+- [DEMO-012 — Jede Variante prüft, dass sie genau ihre Komponenten baut](demo-012.md)
 - [DEMO-007 — Das Gate wird rot, wenn ein Selbsttest fehlschlägt](demo-007.md)
 - [DEMO-006 — Das Komponentendiagramm in Mermaid](demo-006.md)
 - [DEMO-004c — Das Gate wird rot, wenn die Coverage fällt](demo-004c.md)
