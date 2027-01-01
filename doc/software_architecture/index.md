@@ -28,6 +28,7 @@
 {%- if config.BRIGHTNESS_ADJUSTMENT_PERIOD %}
 {%- set light_controller_calls = light_controller_calls + ['GetBrightnessAdjustmentCounter'] %}
 {%- endif %}
+{% set auto_off_calls = ['GetPowerKeyPressedEvent', 'GetPowerState', 'IsKeyPressed', 'SetAutoOffState', 'SetPowerState'] %}
 {% set console_interface_calls = ['GetLightValue'] %}
 {% set rte_calls = [] %}
 {%- if 'components_power_button' in selected %}
@@ -41,6 +42,9 @@
 {%- endif %}
 {%- if 'components_brightness_controller' in selected %}
 {%- set rte_calls = rte_calls + brightness_controller_calls %}
+{%- endif %}
+{%- if 'components_auto_off' in selected %}
+{%- set rte_calls = rte_calls + auto_off_calls %}
 {%- endif %}
 {%- if 'components_light_controller' in selected %}
 {%- set rte_calls = rte_calls + light_controller_calls %}
@@ -78,6 +82,9 @@ classDiagram
     spled ..> power_button : powerButton
     spled ..> power_signal_processing : powerSignalProcessing
     spled ..> main_control_knob : mainControlKnob
+{% if 'components_auto_off' in selected and config.AUTO_OFF %}
+    spled ..> auto_off : autoOff
+{% endif %}
 {% if spled_brightness %}
     spled ..> brightness_controller : brightnessController
 {% endif %}
@@ -119,6 +126,15 @@ classDiagram
 {%- endif %}
     }
     brightness_controller ..> rte : {{ brightness_controller_calls | sort | join(', ') }}
+{% endif %}
+{% if 'components_auto_off' in selected %}
+    class auto_off["AutoOff"] {
+        <<component>>
+{%- if 'components_spled' in selected and config.AUTO_OFF %}
+        +autoOff()
+{%- endif %}
+    }
+    auto_off ..> rte : {{ auto_off_calls | sort | join(', ') }}
 {% endif %}
 {% if 'components_light_controller' in selected %}
     class light_controller["LightController"] {
