@@ -15,6 +15,7 @@ from variant_components import assert_builds_exactly
 class Test_Sleep:
     variant: str = "Sleep"
     components: list[str] = [
+        "components/auto_off",
         "components/brightness_controller",
         "components/light_controller",
         "components/main_control_knob",
